@@ -109,7 +109,7 @@ function Orders({ email }: { email: string }) {
 
   async function refresh() {
     const { data, error } = await loadOrders();
-    setError(error ? JSON.stringify({ error: error.message }) : '');
+    setError(error ? 'Unable to load orders. Please try again.' : '');
     setOrders((data as Order[]) ?? []);
   }
 
@@ -117,7 +117,7 @@ function Orders({ email }: { email: string }) {
     let active = true;
     loadOrders().then(({ data, error }) => {
       if (!active) return;
-      setError(error ? JSON.stringify({ error: error.message }) : '');
+      setError(error ? 'Unable to load orders. Please try again.' : '');
       setOrders((data as Order[]) ?? []);
     });
     return () => {
@@ -129,7 +129,7 @@ function Orders({ email }: { email: string }) {
     e.preventDefault();
     const { error } = await addOrder(item, Number(amount));
     if (error) {
-      setError(JSON.stringify({ error: error.message }));
+      setError('Unable to add the order. Please try again.');
       return;
     }
     setItem('');
@@ -187,9 +187,9 @@ function Orders({ email }: { email: string }) {
           {orders.length > 0 && <span className="count">{orders.length} total</span>}
         </div>
         {error && (
-          <pre className="alert" role="alert">
+          <p className="alert" role="alert">
             {error}
-          </pre>
+          </p>
         )}
         {orders.length === 0 && !error ? (
           <p className="empty">No orders yet.</p>
